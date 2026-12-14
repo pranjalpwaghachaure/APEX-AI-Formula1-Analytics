@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="margin-bottom:16px"><div class="seg" id="tabs"><button data-t="session" class="on">Session analytics</button><button data-t="history">History &amp; exports</button></div></div>
+
+<section id="t-session">
+  <div class="card" style="margin-bottom:16px">
+    <div class="row" id="picker" style="margin-bottom:12px"></div>
+    <div class="row"><button class="btn primary" id="go">Analyse session</button>
+      <a class="btn" id="csvLaps" href="#" hidden>Export laps CSV</a><a class="btn" id="csvRes" href="#" hidden>Export results CSV</a></div>
+  </div>
+  <div id="sOut"><div class="card"><div class="empty">Pick a historical session to chart lap times and pace.</div></div></div>
+</section>
+
+<section id="t-history" hidden>
+  <div class="card">
+    <div class="card-h"><h2>Your activity</h2>
+      <div class="sp row"><select id="kind"><option value="">All</option><option value="session_view">Sessions analysed</option><option value="telemetry">Telemetry</option><option value="comparison">Driver comparisons</option><option value="replay">Replays</option><option value="simulation">Simulations</option></select>
+        <a class="btn sm" href="/api/export/history.csv">Export CSV</a><button class="btn sm" id="clear">Clear</button></div></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>When</th><th>Type</th><th>Data source</th><th>Title</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>{% endblock %}

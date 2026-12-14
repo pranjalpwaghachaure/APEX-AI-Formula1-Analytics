@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="banner info"><div><b>Explainable statistics, not a trained AI model</b><small>Scores are computed from real OpenF1 lap and stint data in the selected session using fixed, visible formulas (median clean-lap pace, best lap, lap-time spread, speed-trap, tyre-degradation slope). Every factor's contribution is shown below so you can audit the verdict. Confidence depends on how many clean laps exist.</small></div></div>
+<div class="card" style="margin-bottom:16px">
+  <div class="row" id="picker" style="margin-bottom:12px"></div>
+  <div class="row">
+    <div class="ctl"><label>Driver A</label><select id="drvA"></select></div>
+    <div class="ctl"><label>Driver B</label><select id="drvB"></select></div>
+    <button class="btn primary" id="go">Analyse</button>
+  </div>
+</div>
+<div id="out"><div class="card"><div class="empty">Choose two drivers from the same session.</div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/intelligence.js') }}"></script>{% endblock %}

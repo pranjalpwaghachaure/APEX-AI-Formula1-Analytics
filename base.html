@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · APEX AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/apex.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="{{ active }}">
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="/"><span class="brand-mark"></span><span class="brand-text">APEX<b>AI</b></span></a>
+    <nav>
+      {% for key, path, label, badge in pages %}
+      <a href="{{ path }}" class="nav-item {{ 'active' if key == active }}">
+        <span class="nav-num">0{{ loop.index }}</span><span>{{ label }}</span>
+        <i class="tag tag-{{ badge.split(' ')[0]|lower }}">{{ badge.split(' ')[0] }}</i>
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <div class="api-pill" id="apiPill"><span class="dot"></span><span id="apiPillText">Checking OpenF1…</span></div>
+      <p class="fine">Data sources are always labelled: <b>LIVE</b>, <b>HISTORICAL</b> or <b>SIMULATED</b>. Nothing is ever blended.</p>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div>
+        <div class="eyebrow">APEX AI · Formula 1 analytics</div>
+        <h1>{{ title }}</h1>
+      </div>
+      <div class="top-right"><span class="src src-{{ badge.split(' ')[0]|lower }}" id="srcBadge">{{ badge }}</span></div>
+    </header>
+    <div id="banner" class="banner" hidden></div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

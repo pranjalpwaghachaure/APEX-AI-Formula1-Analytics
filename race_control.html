@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="margin-bottom:16px">
+  <div class="row">
+    <div class="ctl"><label>Data mode</label>
+      <div class="seg" id="modeSeg"><button data-m="live">Live</button><button data-m="historical" class="on">Historical</button></div></div>
+    <div class="row" id="picker" style="flex:1"></div>
+    <div class="ctl"><label>Auto refresh</label><div class="mono muted" id="refreshInfo">Historical — static</div></div>
+  </div>
+</div>
+<div class="grid g-main">
+  <section class="card hl">
+    <div class="card-h"><h2 id="sessTitle">Leaderboard</h2><span class="sp src src-historical" id="lbBadge">HISTORICAL</span></div>
+    <div class="stats" id="overview" style="margin-bottom:14px"></div>
+    <div class="lb" id="lb"><div class="empty">Choose a session.</div></div>
+  </section>
+  <aside class="stack">
+    <div class="card"><h3>Session status</h3><div id="status" class="stack" style="gap:10px"><div class="skel"></div></div></div>
+    <div class="card"><h3>Weather</h3><div id="weather" class="kv"><span class="dim">—</span></div></div>
+    <div class="card"><h3>Race control messages</h3><div class="feed" id="feed"><div class="empty">No messages.</div></div></div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/race_control.js') }}"></script>{% endblock %}

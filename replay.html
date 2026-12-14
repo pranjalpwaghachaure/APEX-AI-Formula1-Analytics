@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="margin-bottom:16px"><div class="seg" id="tabs"><button data-t="browser" class="on">Browser replay</button><button data-t="desktop">Desktop viewer (f1-race-replay)</button></div></div>
+
+<section id="t-browser">
+  <div class="card" style="margin-bottom:16px">
+    <div class="row" id="picker" style="margin-bottom:12px"></div>
+    <div class="row">
+      <div class="ctl" style="min-width:90px"><label>From lap</label><input type="number" id="lapFrom" min="1" value="1"></div>
+      <div class="ctl" style="min-width:90px"><label>To lap</label><input type="number" id="lapTo" min="1" value="3"></div>
+      <button class="btn primary" id="load">Load replay</button>
+      <span class="note">Max 12 laps per load. Positions come from OpenF1 <code>location</code> (approximate x/y), sampled at 1 Hz. Historical sessions only.</span>
+    </div>
+  </div>
+  <div class="grid g-main">
+    <div class="stack">
+      <div class="canvas-wrap"><canvas id="cv" width="1000" height="640"></canvas>
+        <div class="row" style="position:absolute;left:14px;top:12px"><span class="src src-historical">HISTORICAL REPLAY</span></div></div>
+      <div class="card"><div class="row">
+        <button class="btn primary" id="play" disabled>Play</button>
+        <div class="seg" id="speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="5">5×</button><button data-s="10">10×</button><button data-s="20">20×</button></div>
+        <span class="mono muted" id="clock">0:00 / 0:00</span></div>
+        <input type="range" id="scrub" min="0" max="1000" value="0" style="margin-top:12px" disabled></div>
+    </div>
+    <aside class="card"><h3>Drivers</h3><div class="legend" id="legend"><span class="dim">Load a replay.</span></div>
+      <p class="note" style="margin-top:14px">Click a driver to show/hide. Dots are positioned from raw OpenF1 location samples — this view shows movement, not official timing or classification.</p></aside>
+  </div>
+</section>
+
+<section id="t-desktop" hidden>
+  <div class="grid g2">
+    <div class="card hl">
+      <div class="card-h"><h2>Upstream desktop replay</h2></div>
+      <p class="muted">Integrates <a class="red" href="https://github.com/IAmTomShaw/f1-race-replay" target="_blank" rel="noopener">IAmTomShaw/f1-race-replay</a> — a native Python desktop app (Arcade + PySide6, data via FastF1). It cannot be embedded in a web page, so APEX launches it as a separate window on your Mac.</p>
+      <div id="dStatus" style="margin:14px 0"></div>
+      <div class="row">
+        <div class="ctl" style="min-width:100px"><label>Year</label><input type="number" id="dYear" value="2024" min="2018"></div>
+        <div class="ctl" style="min-width:100px"><label>Round #</label><input type="number" id="dRound" value="1" min="1" max="30"></div>
+        <div class="ctl"><label>Session</label><select id="dSess"><option value="">Race</option><option>--sprint</option><option>--qualifying</option><option>--sprint-qualifying</option><option>--fp1</option><option>--fp2</option><option>--fp3</option></select></div>
+        <button class="btn primary" id="dGo">Launch viewer</button>
+      </div>
+      <p class="note" style="margin-top:14px">First load downloads and caches FastF1 data and can take several minutes. Round number = the race's position in that season's calendar.</p>
+    </div>
+    <div class="card"><h3>Setup (one time)</h3><pre>bash scripts/setup_replay.sh</pre>
+      <p class="muted">Clones the upstream repo into <code>vendor/f1-race-replay</code> and installs its dependencies (fastf1, arcade, pyside6, pandas, numpy, matplotlib, pyglet, questionary, rich) into its own virtualenv, so they never touch APEX's environment. Requires Python 3.11+.</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/replay.js') }}"></script>{% endblock %}

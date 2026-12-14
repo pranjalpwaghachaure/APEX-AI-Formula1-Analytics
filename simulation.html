@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="banner warn"><div><b>Everything on this page is simulated</b><small>A hand-written stochastic model with explicit rules for pace, tyre wear, strategy, incidents and safety cars. It is not real telemetry and not a trained AI model. Same seed + same settings = identical result.</small></div></div>
+<div class="grid g-main">
+  <div class="stack">
+    <div class="card"><div class="card-h"><h2>Race setup</h2><span class="sp src src-simulated">SIMULATED</span></div>
+      <div class="row">
+        <div class="ctl" style="min-width:90px"><label>Laps</label><input type="number" id="laps" min="5" max="78"></div>
+        <div class="ctl" style="min-width:110px"><label>Base lap (s)</label><input type="number" id="base" step="0.1"></div>
+        <div class="ctl" style="min-width:110px"><label>Pit loss (s)</label><input type="number" id="pit" step="0.5"></div>
+        <div class="ctl"><label>Weather</label><select id="weather"></select></div>
+        <div class="ctl"><label>Safety car chance <span id="scv" class="mono"></span></label><input type="range" id="sc" min="0" max="100"></div>
+        <div class="ctl" style="min-width:90px"><label>Monte-Carlo runs</label><input type="number" id="runs" min="1" max="500"></div>
+        <div class="ctl" style="min-width:90px"><label>Seed</label><input type="number" id="seed"></div>
+      </div></div>
+    <div class="card"><div class="card-h"><h2>Grid &amp; driving styles</h2><div class="sp row"><button class="btn sm" id="addDrv">+ Driver</button><button class="btn sm" id="reset">Reset</button></div></div>
+      <div class="sk mono dim" style="font-size:10px;letter-spacing:.1em"><span>CODE</span><span>NAME / TEAM</span><span>SKILL</span><span>STYLE</span><span></span></div>
+      <div id="grid"></div>
+      <details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Seed grid from real historical pace</summary>
+        <div class="row" id="picker" style="margin-top:12px"></div>
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="seedBtn">Use this session's relative pace</button><span class="note">Skill is derived from median clean-lap pace; the race itself stays fictional.</span></div></details>
+    </div>
+    <div class="row"><button class="btn primary" id="run">Run simulation</button><span class="muted mono" id="runInfo"></span></div>
+    <div id="results" class="stack"></div>
+  </div>
+  <aside class="stack">
+    <div class="card"><h3>Driving styles</h3><div id="styles" class="stack" style="gap:10px"></div></div>
+    <div class="card"><h3>Scoring</h3><p class="note">Points follow the current F1 scale (P1–P10: 25-18-15-12-10-8-6-4-2-1). DNFs score 0. No fastest-lap point.</p></div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>{% endblock %}

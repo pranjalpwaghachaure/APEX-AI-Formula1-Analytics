@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="margin-bottom:16px">
+  <div class="row" id="picker" style="margin-bottom:12px"></div>
+  <div class="row">
+    <div class="ctl"><label>Driver A</label><select id="drvA"></select></div>
+    <div class="ctl"><label>Lap A</label><select id="lapA"><option value="best">Fastest lap</option></select></div>
+    <div class="ctl"><label>Driver B (compare)</label><select id="drvB"><option value="">— none —</option></select></div>
+    <div class="ctl"><label>Lap B</label><select id="lapB"><option value="best">Fastest lap</option></select></div>
+    <button class="btn primary" id="go">Load telemetry</button>
+    <a class="btn" id="csvA" href="#" hidden>CSV · A</a><a class="btn" id="csvB" href="#" hidden>CSV · B</a>
+  </div>
+  <p class="note" style="margin:12px 0 0">Source: OpenF1 <code>car_data</code> (~3.7 Hz). OpenF1 has no distance channel, so distance is <b>derived by integrating speed</b> and scaled so both laps share a common length. Positive delta = driver A slower than B at that point.</p>
+</div>
+<div class="grid" id="summary" style="margin-bottom:16px"></div>
+<div class="stack" id="charts">
+  <div class="card"><div class="empty">Pick a session and driver, then load telemetry.</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/telemetry.js') }}"></script>{% endblock %}
